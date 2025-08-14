@@ -1,0 +1,261 @@
+{
+  "info": {
+    "name": "Matching FR System",
+    "description": "API collection for testing the Matching FR System microservices",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Sign In",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"user@example.com\",\n    \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/auth/sign-in",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["auth", "sign-in"]
+            },
+            "description": "Login a user and get access token"
+          },
+          "response": []
+        },
+        {
+          "name": "Sign Up",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"newuser@example.com\",\n    \"password\": \"password123\",\n    \"username\": \"newuser\",\n    \"favoriteActivities\": [\"Reading\", \"Gaming\"],\n    \"availableTimeSlots\": [\"09:00 AM - 11:00 AM\"],\n    \"location\": \"New York\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/auth/sign-up",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["auth", "sign-up"]
+            },
+            "description": "Register a new user"
+          },
+          "response": []
+        },
+        {
+          "name": "Refresh Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"refreshToken\": \"your_refresh_token_here\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/auth/refresh-token",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["auth", "refresh-token"]
+            },
+            "description": "Refresh access token using refresh token"
+          },
+          "response": []
+        },
+        {
+          "name": "Sign Out",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/auth/sign-out",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["auth", "sign-out"]
+            },
+            "description": "Sign out a user"
+          },
+          "response": []
+        }
+      ],
+      "description": "Authentication related endpoints"
+    },
+    {
+      "name": "Appointments",
+      "item": [
+        {
+          "name": "Create Appointment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"toUserId\": \"user_id_here\",\n    \"date\": \"2025-08-20\",\n    \"startTime\": \"10:00\",\n    \"endTime\": \"11:00\",\n    \"activity\": \"Coffee Meeting\",\n    \"location\": \"Starbucks Downtown\",\n    \"notes\": \"Looking forward to meeting you!\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/appointments",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["appointments"]
+            },
+            "description": "Create a new appointment"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Appointments",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/appointments",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["appointments"]
+            },
+            "description": "Get all appointments for the current user"
+          },
+          "response": []
+        },
+        {
+          "name": "Filter Appointments",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/appointments?type=sent",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["appointments"],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "sent",
+                  "description": "Options: sent, received, all"
+                }
+              ]
+            },
+            "description": "Get appointments filtered by type (sent, received, all)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Appointment by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/appointments/{{appointmentId}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["appointments", "{{appointmentId}}"]
+            },
+            "description": "Get a specific appointment by ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Appointment Status",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"status\": \"ACCEPTED\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/appointments/{{appointmentId}}/status",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["appointments", "{{appointmentId}}", "status"]
+            },
+            "description": "Update the status of an appointment (ACCEPTED, REJECTED, PENDING)"
+          },
+          "response": []
+        }
+      ],
+      "description": "Appointment-related endpoints"
+    }
+  ],
+  "variable": [
+    {
+      "key": "accessToken",
+      "value": "your_access_token",
+      "type": "string"
+    },
+    {
+      "key": "appointmentId",
+      "value": "appointment_id",
+      "type": "string"
+    }
+  ]
+}
